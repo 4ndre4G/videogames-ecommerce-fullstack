@@ -24,7 +24,7 @@ Los usuarios pueden **crear una cuenta**, **iniciar sesión** y gestionar su **c
 5. El usuario puede **confirmar** la compra o **cancelarla** antes de finalizar.
 6. Una vez confirmada, la compra queda registrada en su **historial** y el stock se actualiza.
 
-A continuación, está adjuntado un gif mostrando el funcionamiento de la página web en funcionamiento:
+A continuación, está adjuntado un gif mostrando el funcionamiento de la página web:
 <img width="692" height="388" alt="GifEcoVG-ezgif com-optimize" src="https://github.com/user-attachments/assets/25986f72-61bd-4a5c-bc15-463565c7661b" />
 
 ---
