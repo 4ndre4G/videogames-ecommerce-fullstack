@@ -8,6 +8,4 @@ Los videojuegos tienen sus nombres, descripciones, requisitos de pc minimos, log
 El usuario tiene la capacidad de crearse una cuenta, iniciar sesión en esa cuenta, interactuar con el menú, ver opciones de juego y comprarlos (confirmando su compra o si fue un error o hubo cambio de opinion la pueden borrar).
 
 A continuación, estará un gif adjuntado mostrando el funcionamiento de la página web:
-![Uploading GifEcoVG-ezgif.com-optimize.gif…]()
-
-
+<img width="692" height="388" alt="GifEcoVG-ezgif com-optimize" src="https://github.com/user-attachments/assets/9e4a035a-cc71-4490-b40e-9f54744b9465" />
