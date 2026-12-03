@@ -1,0 +1,45 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Mis Compras</h1>
+      <p>Historial completo de tus adquisiciones</p>
+    </div>
+    <div class="total-card" *ngIf="!loading && compras.length > 0">
+      <span class="total-label">Total gastado</span>
+      <span class="total-amount">${{ total_gastado }}</span>
+    </div>
+  </div>
+
+  <div class="loading-spinner" *ngIf="loading">Cargando historial...</div>
+  <p class="error-msg" *ngIf="error">{{ error }}</p>
+
+  <div class="compras-lista" *ngIf="!loading && compras.length > 0">
+    <div class="compra-item" *ngFor="let compra of compras">
+      <div class="compra-img">
+        <img [src]="compra.imagen_url || ''"
+             [alt]="compra.titulo"
+             onerror="this.src='https://placehold.co/80x80/1a2235/4f8ef7?text=🎮'">
+      </div>
+      <div class="compra-info">
+        <h3>{{ compra.titulo }}</h3>
+        <span class="badge badge-blue">{{ compra.categoria }}</span>
+        <p class="compra-fecha">{{ compra.fecha_compra | date:'dd/MM/yyyy HH:mm' }}</p>
+      </div>
+      <div class="compra-detalle">
+        <span class="compra-qty">x{{ compra.cantidad }}</span>
+        <span class="compra-precio">${{ compra.subtotal | number:'1.2-2' }}</span>
+        <span class="compra-estado" [class.completada]="compra.estado === 'completada'">
+          {{ compra.estado }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && compras.length === 0 && !error">
+    <h3>Aún no has comprado nada</h3>
+    <p>Explora el catálogo y encuentra tu próximo juego favorito.</p>
+    <a routerLink="/catalog" class="btn-primary" style="display:inline-block;margin-top:1rem">
+      Ver catálogo
+    </a>
+  </div>
+</div>

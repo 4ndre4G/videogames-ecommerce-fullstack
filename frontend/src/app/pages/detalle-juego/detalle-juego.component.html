@@ -1,0 +1,61 @@
+<div class="page-container">
+  <button class="btn-back" (click)="volver()">← Volver al catálogo</button>
+
+  <div class="loading-spinner" *ngIf="loading">Cargando...</div>
+  <p class="error-msg" *ngIf="error">{{ error }}</p>
+
+  <div class="detalle" *ngIf="juego && !loading">
+    <div class="detalle-img">
+      <img [src]="juego.imagen_url || ''"
+           [alt]="juego.titulo"
+           onerror="this.src='https://placehold.co/600x340/1a2235/4f8ef7?text=GameStore'">
+    </div>
+
+    <div class="detalle-info">
+      <div class="detalle-badges">
+        <span class="badge badge-blue">{{ juego.categoria }}</span>
+        <span class="badge badge-cyan">{{ juego.plataforma }}</span>
+      </div>
+
+      <h1>{{ juego.titulo }}</h1>
+      <p class="descripcion">{{ juego.descripcion }}</p>
+
+      <div class="requisitos" *ngIf="juego.requisitos_hardware">
+        <h3>Requisitos de hardware</h3>
+        <p>{{ juego.requisitos_hardware }}</p>
+      </div>
+
+      <div class="compra-panel">
+        <div class="precio">${{ juego.precio | number:'1.2-2' }}</div>
+
+        <div class="stock-info" [class.sin-stock]="juego.stock === 0">
+          {{ juego.stock > 0 ? juego.stock + ' unidades disponibles' : 'Sin stock' }}
+        </div>
+
+        <p class="success-msg" *ngIf="mensajeCarrito">✅ {{ mensajeCarrito }}</p>
+
+        <ng-container *ngIf="juego.stock > 0">
+          <button class="btn-primary btn-comprar"
+                  (click)="agregarAlCarrito()"
+                  *ngIf="!carritoService.estaEnCarrito(juego.id)">
+            🛒 Agregar al carrito
+          </button>
+
+          <button class="btn-outline btn-comprar"
+                  (click)="irAlCarrito()"
+                  *ngIf="carritoService.estaEnCarrito(juego.id)">
+            ✔ Ver carrito
+          </button>
+        </ng-container>
+
+        <button class="btn-primary btn-comprar" disabled *ngIf="juego.stock === 0">
+          Sin stock
+        </button>
+
+        <p class="login-hint" *ngIf="!auth.isLoggedIn()">
+          Inicia sesión para agregar al carrito.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

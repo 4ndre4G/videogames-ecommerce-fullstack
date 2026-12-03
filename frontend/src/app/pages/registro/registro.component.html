@@ -1,0 +1,45 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <span class="auth-icon">🕹️</span>
+      <h1>Crear cuenta</h1>
+      <p>Únete a GameStore hoy</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Nombre de usuario</label>
+        <input type="text" [(ngModel)]="form.nombre_usuario" name="nombre_usuario"
+               placeholder="gamer_pro123">
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="form.email" name="email"
+               placeholder="tu@email.com">
+      </div>
+
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" [(ngModel)]="form.password" name="password"
+               placeholder="Mínimo 6 caracteres">
+      </div>
+
+      <div class="form-group">
+        <label>Edad <span style="color:var(--text-muted)">(opcional)</span></label>
+        <input type="number" [(ngModel)]="form.edad" name="edad"
+               placeholder="18" min="1" max="120">
+      </div>
+
+      <p class="error-msg" *ngIf="error">{{ error }}</p>
+
+      <button type="submit" class="btn-primary btn-block" [disabled]="loading">
+        {{ loading ? 'Creando cuenta...' : 'Crear cuenta' }}
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a>
+    </p>
+  </div>
+</div>

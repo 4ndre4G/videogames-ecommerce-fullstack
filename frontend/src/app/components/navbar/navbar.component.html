@@ -1,0 +1,39 @@
+<nav class="navbar">
+  <div class="navbar-inner">
+
+    <a class="brand" routerLink="/catalog">
+      <span class="brand-icon">🎮</span>
+      <span class="brand-name">GameStore</span>
+    </a>
+
+    <div class="nav-links" [class.open]="menuOpen">
+      <a routerLink="/catalog" routerLinkActive="active" (click)="menuOpen=false">Catálogo</a>
+      <ng-container *ngIf="usuario">
+        <a routerLink="/mis-compras" routerLinkActive="active" (click)="menuOpen=false">Mis Compras</a>
+        <a *ngIf="usuario.rol === 'admin'" routerLink="/add-game" routerLinkActive="active" (click)="menuOpen=false">Agregar Juego</a>
+      </ng-container>
+    </div>
+
+    <div class="nav-actions">
+      <a routerLink="/carrito" class="carrito-btn">
+        🛒
+        <span class="carrito-badge" *ngIf="carritoService.cantidad() > 0">
+          {{ carritoService.cantidad() }}
+        </span>
+      </a>
+      <ng-container *ngIf="!usuario">
+        <a routerLink="/login" class="btn-outline btn-sm">Iniciar sesión</a>
+        <a routerLink="/registro" class="btn-primary btn-sm">Registrarse</a>
+      </ng-container>
+      <ng-container *ngIf="usuario">
+        <span class="username">👤 {{ usuario.nombre_usuario }}</span>
+        <button class="btn-outline btn-sm" (click)="logout()">Salir</button>
+      </ng-container>
+    </div>
+
+    <button class="hamburger" (click)="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+</nav>

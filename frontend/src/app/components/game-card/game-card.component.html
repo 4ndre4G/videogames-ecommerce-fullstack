@@ -1,0 +1,19 @@
+<div class="card game-card" (click)="verDetalle()">
+  <div class="card-img">
+    <img [src]="juego.imagen_url || 'assets/placeholder.jpg'"
+         [alt]="juego.titulo"
+         onerror="this.src='https://placehold.co/400x220/1a2235/4f8ef7?text=GameStore'">
+    <span class="badge" [ngClass]="getBadgeClass(juego.categoria)">
+      {{ juego.categoria }}
+    </span>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title">{{ juego.titulo }}</h3>
+    <div class="card-footer">
+      <span class="price">${{ juego.precio | number:'1.2-2' }}</span>
+      <span class="stock" [class.low]="juego.stock < 5">
+        {{ juego.stock > 0 ? juego.stock + ' disponibles' : 'Sin stock' }}
+      </span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,74 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>🛒 Tu Carrito</h1>
+    <p>Revisa tu selección antes de confirmar</p>
+  </div>
+
+  <!-- Carrito vacío -->
+  <div class="empty-state" *ngIf="carritoService.cantidad() === 0 && !success">
+    <h3>Tu carrito está vacío</h3>
+    <p>Agrega juegos desde el catálogo para comenzar.</p>
+    <a routerLink="/catalog" class="btn-primary" style="display:inline-block;margin-top:1rem">
+      Ver catálogo
+    </a>
+  </div>
+
+  <!-- Éxito -->
+  <div class="success-banner" *ngIf="success">
+    <span>✅ {{ success }}</span>
+    <p>Redirigiendo a tus compras...</p>
+  </div>
+
+  <!-- Contenido del carrito -->
+  <div class="carrito-layout" *ngIf="carritoService.cantidad() > 0 && !success">
+
+    <!-- Lista de juegos -->
+    <div class="carrito-items">
+      <div class="carrito-item" *ngFor="let item of carritoService.getItems()">
+        <div class="item-img">
+          <img [src]="item.imagen_url || ''"
+               [alt]="item.titulo"
+               onerror="this.src='https://placehold.co/80x80/1a2235/4f8ef7?text=🎮'">
+        </div>
+        <div class="item-info">
+          <h3>{{ item.titulo }}</h3>
+          <span class="badge badge-blue">{{ item.categoria }}</span>
+        </div>
+        <div class="item-precio">
+          ${{ item.precio | number:'1.2-2' }}
+        </div>
+        <button class="btn-remove" (click)="eliminar(item.id)" title="Eliminar">✕</button>
+      </div>
+    </div>
+
+    <!-- Resumen -->
+    <div class="carrito-resumen">
+      <h2>Resumen</h2>
+
+      <div class="resumen-linea" *ngFor="let item of carritoService.getItems()">
+        <span>{{ item.titulo }}</span>
+        <span>${{ item.precio | number:'1.2-2' }}</span>
+      </div>
+
+      <div class="resumen-divider"></div>
+
+      <div class="resumen-total">
+        <span>Total</span>
+        <span class="total-amount">${{ carritoService.total() | number:'1.2-2' }}</span>
+      </div>
+
+      <p class="error-msg" *ngIf="error">{{ error }}</p>
+
+      <button class="btn-primary btn-confirmar"
+              (click)="confirmarCompra()"
+              [disabled]="comprando">
+        {{ comprando ? 'Procesando...' : '✔ Confirmar compra' }}
+      </button>
+
+      <a routerLink="/catalog" class="btn-outline btn-seguir">
+        Seguir comprando
+      </a>
+    </div>
+
+  </div>
+</div>
